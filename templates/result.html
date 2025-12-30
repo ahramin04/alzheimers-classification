@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Prediction Result</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .container {
+            max-width: 600px;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+            padding: 40px;
+            text-align: center;
+        }
+        
+        h1 {
+            color: #333;
+            margin-bottom: 30px;
+            font-size: 2em;
+        }
+        
+        .prediction-box {
+            background: {% if result.prediction == 1 %}#fee;
+            border: 2px solid #f88;
+        {% else %}#efe;
+            border: 2px solid #8f8;
+        {% endif %}
+            border-radius: 10px;
+            padding: 30px;
+            margin-bottom: 30px;
+        }
+        
+        .prediction-label {
+            font-size: 1.8em;
+            font-weight: bold;
+            color: {% if result.prediction == 1 %}#c00;
+        {% else %}#0a0;
+        {% endif %}
+            margin-bottom: 20px;
+        }
+        
+        .probability-section {
+            margin-top: 20px;
+        }
+        
+        .probability-bar {
+            background: #f0f0f0;
+            border-radius: 10px;
+            height: 30px;
+            margin: 10px 0;
+            overflow: hidden;
+            position: relative;
+        }
+        
+        .probability-fill {
+            height: 100%;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+            transition: width 0.5s ease;
+        }
+        
+        .alzheimers-fill {
+            background: linear-gradient(90deg, #ff6b6b, #ee5a6f);
+        }
+        
+        .no-alzheimers-fill {
+            background: linear-gradient(90deg, #51cf66, #40c057);
+        }
+        
+        .probability-label {
+            margin-top: 5px;
+            font-size: 0.9em;
+            color: #666;
+        }
+        
+        .btn {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 12px 30px;
+            border: none;
+            border-radius: 8px;
+            font-size: 1em;
+            font-weight: 600;
+            cursor: pointer;
+            text-decoration: none;
+            display: inline-block;
+            margin-top: 20px;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+        
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 20px rgba(102, 126, 234, 0.4);
+        }
+        
+        .warning {
+            background: #fff3cd;
+            border: 1px solid #ffc107;
+            border-radius: 8px;
+            padding: 15px;
+            margin-top: 20px;
+            color: #856404;
+            font-size: 0.9em;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Prediction Result</h1>
+        
+        <div class="prediction-box">
+            <div class="prediction-label">
+                {% if result.prediction == 1 %}
+                    ⚠️ {{ result.prediction_label }}
+                {% else %}
+                    ✓ {{ result.prediction_label }}
+                {% endif %}
+            </div>
+            
+            <div class="probability-section">
+                <div class="probability-bar">
+                    <div class="probability-fill alzheimers-fill" style="width: {{ result.probability.alzheimers }}%">
+                        {% if result.probability.alzheimers > 10 %}{{ result.probability.alzheimers }}%{% endif %}
+                    </div>
+                </div>
+                <div class="probability-label">Alzheimer's Risk: {{ result.probability.alzheimers }}%</div>
+                
+                <div class="probability-bar">
+                    <div class="probability-fill no-alzheimers-fill" style="width: {{ result.probability.no_alzheimers }}%">
+                        {% if result.probability.no_alzheimers > 10 %}{{ result.probability.no_alzheimers }}%{% endif %}
+                    </div>
+                </div>
+                <div class="probability-label">No Alzheimer's: {{ result.probability.no_alzheimers }}%</div>
+            </div>
+        </div>
+        
+        <div class="warning">
+            <strong>Important:</strong> This is a machine learning prediction and should not be used as a substitute for professional medical diagnosis. Please consult with a healthcare professional for proper medical evaluation.
+        </div>
+        
+        <a href="/" class="btn">Make Another Prediction</a>
+    </div>
+</body>
+</html>
+

@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Alzheimer's Disease Classification</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+            padding: 40px;
+        }
+        
+        h1 {
+            color: #333;
+            text-align: center;
+            margin-bottom: 10px;
+            font-size: 2.5em;
+        }
+        
+        .subtitle {
+            text-align: center;
+            color: #666;
+            margin-bottom: 30px;
+            font-size: 1.1em;
+        }
+        
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+        
+        .form-group {
+            display: flex;
+            flex-direction: column;
+        }
+        
+        label {
+            margin-bottom: 5px;
+            color: #333;
+            font-weight: 600;
+            font-size: 0.9em;
+        }
+        
+        .example-text {
+            font-size: 0.85em;
+            color: #888;
+            font-style: italic;
+            margin-bottom: 5px;
+        }
+        
+        input[type="number"],
+        input[type="text"] {
+            padding: 12px;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            font-size: 1em;
+            transition: border-color 0.3s;
+        }
+        
+        input[type="number"]:focus,
+        input[type="text"]:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+        
+        .submit-btn {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 15px 40px;
+            border: none;
+            border-radius: 8px;
+            font-size: 1.1em;
+            font-weight: 600;
+            cursor: pointer;
+            transition: transform 0.2s, box-shadow 0.2s;
+            display: block;
+            margin: 30px auto 0;
+            width: 200px;
+        }
+        
+        .submit-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 20px rgba(102, 126, 234, 0.4);
+        }
+        
+        .submit-btn:active {
+            transform: translateY(0);
+        }
+        
+        .info-text {
+            background: #f0f4ff;
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            color: #555;
+            font-size: 0.9em;
+            line-height: 1.6;
+        }
+        
+        .section-title {
+            font-size: 1.3em;
+            color: #667eea;
+            margin: 30px 0 15px 0;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #e0e0e0;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🧠 Alzheimer's Disease Classification</h1>
+        <p class="subtitle">Enter patient information to predict Alzheimer's risk</p>
+        
+        <div class="info-text">
+            <strong>Note:</strong> This is a machine learning prediction tool. Results should be interpreted by medical professionals and are not a substitute for professional medical diagnosis.
+        </div>
+        
+        <form action="/predict_form" method="POST">
+            <div class="section-title">Demographic Information</div>
+            <div class="form-grid">
+                <div class="form-group">
+                    <label for="Age">Age *</label>
+                    <div class="example-text">Example: Age = 73 (Range: 60-90)</div>
+                    <input type="number" id="Age" name="Age" required min="60" max="90">
+                </div>
+                <div class="form-group">
+                    <label for="Gender">Gender (0=Male, 1=Female) *</label>
+                    <input type="number" id="Gender" name="Gender" required min="0" max="1">
+                </div>
+                <div class="form-group">
+                    <label for="Ethnicity">Ethnicity *</label>
+                    <div class="example-text">Example: Ethnicity = 0 (Range: 0-3)</div>
+                    <input type="number" id="Ethnicity" name="Ethnicity" required min="0" max="3">
+                </div>
+                <div class="form-group">
+                    <label for="EducationLevel">Education Level *</label>
+                    <div class="example-text">Example: EducationLevel = 2 (Range: 0-3)</div>
+                    <input type="number" id="EducationLevel" name="EducationLevel" required min="0" max="3">
+                </div>
+            </div>
+            
+            <div class="section-title">Physical & Health Metrics</div>
+            <div class="form-grid">
+                <div class="form-group">
+                    <label for="BMI">BMI (Body Mass Index) *</label>
+                    <div class="example-text">Example: BMI = 22.92774923 (Range: 15.01-39.99)</div>
+                    <input type="number" id="BMI" name="BMI" required step="any" min="15" max="40">
+                </div>
+                <div class="form-group">
+                    <label for="SystolicBP">Systolic Blood Pressure *</label>
+                    <div class="example-text">Example: SystolicBP = 142 (Range: 90-179)</div>
+                    <input type="number" id="SystolicBP" name="SystolicBP" required min="90" max="179">
+                </div>
+                <div class="form-group">
+                    <label for="DiastolicBP">Diastolic Blood Pressure *</label>
+                    <div class="example-text">Example: DiastolicBP = 72 (Range: 60-119)</div>
+                    <input type="number" id="DiastolicBP" name="DiastolicBP" required min="60" max="119">
+                </div>
+                <div class="form-group">
+                    <label for="CholesterolTotal">Total Cholesterol *</label>
+                    <div class="example-text">Example: CholesterolTotal = 242.36683970 (Range: 150.09-299.99)</div>
+                    <input type="number" id="CholesterolTotal" name="CholesterolTotal" required step="any" min="150" max="300">
+                </div>
+                <div class="form-group">
+                    <label for="CholesterolLDL">LDL Cholesterol *</label>
+                    <div class="example-text">Example: CholesterolLDL = 56.15089696 (Range: 50.23-199.97)</div>
+                    <input type="number" id="CholesterolLDL" name="CholesterolLDL" required step="any" min="50" max="200">
+                </div>
+                <div class="form-group">
+                    <label for="CholesterolHDL">HDL Cholesterol *</label>
+                    <div class="example-text">Example: CholesterolHDL = 33.68256350 (Range: 20.00-99.98)</div>
+                    <input type="number" id="CholesterolHDL" name="CholesterolHDL" required step="any" min="20" max="100">
+                </div>
+                <div class="form-group">
+                    <label for="CholesterolTriglycerides">Triglycerides *</label>
+                    <div class="example-text">Example: CholesterolTriglycerides = 162.18914308 (Range: 50.41-399.94)</div>
+                    <input type="number" id="CholesterolTriglycerides" name="CholesterolTriglycerides" required step="any" min="50" max="400">
+                </div>
+            </div>
+            
+            <div class="section-title">Lifestyle Factors</div>
+            <div class="form-grid">
+                <div class="form-group">
+                    <label for="Smoking">Smoking (0=No, 1=Yes) *</label>
+                    <input type="number" id="Smoking" name="Smoking" required min="0" max="1">
+                </div>
+                <div class="form-group">
+                    <label for="AlcoholConsumption">Alcohol Consumption *</label>
+                    <div class="example-text">Example: AlcoholConsumption = 13.29721773 (Range: 0.002-19.99)</div>
+                    <input type="number" id="AlcoholConsumption" name="AlcoholConsumption" required step="any" min="0" max="20">
+                </div>
+                <div class="form-group">
+                    <label for="PhysicalActivity">Physical Activity *</label>
+                    <div class="example-text">Example: PhysicalActivity = 6.32711247 (Range: 0.004-9.99)</div>
+                    <input type="number" id="PhysicalActivity" name="PhysicalActivity" required step="any" min="0" max="10">
+                </div>
+                <div class="form-group">
+                    <label for="DietQuality">Diet Quality *</label>
+                    <div class="example-text">Example: DietQuality = 1.34721431 (Range: 0.009-9.998)</div>
+                    <input type="number" id="DietQuality" name="DietQuality" required step="any" min="0" max="10">
+                </div>
+                <div class="form-group">
+                    <label for="SleepQuality">Sleep Quality *</label>
+                    <div class="example-text">Example: SleepQuality = 9.02567867 (Range: 4.003-9.999)</div>
+                    <input type="number" id="SleepQuality" name="SleepQuality" required step="any" min="4" max="10">
+                </div>
+            </div>
+            
+            <div class="section-title">Medical History</div>
+            <div class="form-grid">
+                <div class="form-group">
+                    <label for="FamilyHistoryAlzheimers">Family History of Alzheimer's (0=No, 1=Yes) *</label>
+                    <input type="number" id="FamilyHistoryAlzheimers" name="FamilyHistoryAlzheimers" required min="0" max="1">
+                </div>
+                <div class="form-group">
+                    <label for="CardiovascularDisease">Cardiovascular Disease (0=No, 1=Yes) *</label>
+                    <input type="number" id="CardiovascularDisease" name="CardiovascularDisease" required min="0" max="1">
+                </div>
+                <div class="form-group">
+                    <label for="Diabetes">Diabetes (0=No, 1=Yes) *</label>
+                    <input type="number" id="Diabetes" name="Diabetes" required min="0" max="1">
+                </div>
+                <div class="form-group">
+                    <label for="Depression">Depression (0=No, 1=Yes) *</label>
+                    <input type="number" id="Depression" name="Depression" required min="0" max="1">
+                </div>
+                <div class="form-group">
+                    <label for="HeadInjury">Head Injury (0=No, 1=Yes) *</label>
+                    <input type="number" id="HeadInjury" name="HeadInjury" required min="0" max="1">
+                </div>
+                <div class="form-group">
+                    <label for="Hypertension">Hypertension (0=No, 1=Yes) *</label>
+                    <input type="number" id="Hypertension" name="Hypertension" required min="0" max="1">
+                </div>
+            </div>
+            
+            <div class="section-title">Cognitive & Functional Assessments</div>
+            <div class="form-grid">
+                <div class="form-group">
+                    <label for="MMSE">MMSE Score (Mini-Mental State Examination) *</label>
+                    <div class="example-text">Example: MMSE = 21.46353236 (Range: 0.005-29.99)</div>
+                    <input type="number" id="MMSE" name="MMSE" required step="any" min="0" max="30">
+                </div>
+                <div class="form-group">
+                    <label for="FunctionalAssessment">Functional Assessment Score *</label>
+                    <div class="example-text">Example: FunctionalAssessment = 6.51887697 (Range: 0.0005-9.996)</div>
+                    <input type="number" id="FunctionalAssessment" name="FunctionalAssessment" required step="any" min="0" max="10">
+                </div>
+                <div class="form-group">
+                    <label for="ADL">ADL (Activities of Daily Living) Score *</label>
+                    <div class="example-text">Example: ADL = 1.72588346 (Range: 0.001-9.999)</div>
+                    <input type="number" id="ADL" name="ADL" required step="any" min="0" max="10">
+                </div>
+                <div class="form-group">
+                    <label for="MemoryComplaints">Memory Complaints (0=No, 1=Yes) *</label>
+                    <input type="number" id="MemoryComplaints" name="MemoryComplaints" required min="0" max="1">
+                </div>
+                <div class="form-group">
+                    <label for="BehavioralProblems">Behavioral Problems (0=No, 1=Yes) *</label>
+                    <input type="number" id="BehavioralProblems" name="BehavioralProblems" required min="0" max="1">
+                </div>
+                <div class="form-group">
+                    <label for="Confusion">Confusion (0=No, 1=Yes) *</label>
+                    <input type="number" id="Confusion" name="Confusion" required min="0" max="1">
+                </div>
+                <div class="form-group">
+                    <label for="Disorientation">Disorientation (0=No, 1=Yes) *</label>
+                    <input type="number" id="Disorientation" name="Disorientation" required min="0" max="1">
+                </div>
+                <div class="form-group">
+                    <label for="PersonalityChanges">Personality Changes (0=No, 1=Yes) *</label>
+                    <input type="number" id="PersonalityChanges" name="PersonalityChanges" required min="0" max="1">
+                </div>
+                <div class="form-group">
+                    <label for="DifficultyCompletingTasks">Difficulty Completing Tasks (0=No, 1=Yes) *</label>
+                    <input type="number" id="DifficultyCompletingTasks" name="DifficultyCompletingTasks" required min="0" max="1">
+                </div>
+                <div class="form-group">
+                    <label for="Forgetfulness">Forgetfulness (0=No, 1=Yes) *</label>
+                    <input type="number" id="Forgetfulness" name="Forgetfulness" required min="0" max="1">
+                </div>
+            </div>
+            
+            <button type="submit" class="submit-btn">Predict Alzheimer's Risk</button>
+        </form>
+    </div>
+</body>
+</html>
+
